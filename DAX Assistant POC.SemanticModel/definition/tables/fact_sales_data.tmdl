@@ -164,3 +164,9 @@ table fact_sales_data
 				in
 				    fact_sales_data_Table
 
+measure 'SLA Compliance' =
+    DIVIDE(
+          SUM('FACT_SALES'[PROFIT]),
+          SUM('FACT_SALES'[GROSS_SALES]),
+          0
+        )
