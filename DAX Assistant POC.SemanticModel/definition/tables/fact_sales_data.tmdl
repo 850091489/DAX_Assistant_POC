@@ -164,3 +164,9 @@ table fact_sales_data
 				in
 				    fact_sales_data_Table
 
+measure 'SLA Compliance' =
+    DIVIDE(
+          SUM('SLA_DAILY'[SLA_BREACHES]),
+          SUM('SLA_DAILY'[SLA_MET]),
+          0
+        )
